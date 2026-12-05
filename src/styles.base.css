@@ -1,0 +1,222 @@
+  :root {
+    --bgpic: url('data:image/jpeg;base64,@@INCLUDE(assets/background.jpg.b64)@@');
+    --bgtint1: rgba(10,10,10,0.55); --bgtint2: rgba(10,10,10,0.65);
+    --bg: #0a0a0a;
+    --bg-raised: #131313;
+    --panel: #161616;
+    --panel-border: #333333;
+    --panel-border-bright: #4d4d4d;
+    --text: #e8e8e8;
+    --text-dim: #9a9a9a;
+    --text-faint: #6a6a6a;
+    --accent: #a8291f;
+    --accent-bright: #d6392c;
+    --good: #e8e8e8;
+    --good-bright: #ffffff;
+    --warn: #e8483a;
+    --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+    --display: Georgia, 'Iowan Old Style', 'Times New Roman', serif;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; background: var(--bg); color: var(--text);
+    font-family: var(--mono); font-size: 14px; line-height: 1.5;
+  }
+  body {
+    background-image:
+      linear-gradient(var(--bgtint1), var(--bgtint2)),
+      var(--bgpic);
+    background-size: cover;
+    background-position: center top;
+    background-attachment: fixed;
+  }
+  ::selection { background: var(--accent); color: #fff; }
+
+  .tabbar { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 14px; border-bottom: 1px solid var(--panel-border); padding-bottom: 0; }
+  .tabbtn {
+    padding: 8px 14px; border: 1px solid var(--panel-border); border-bottom: none; background: var(--panel);
+    color: var(--text-dim); font-family: var(--mono); font-size: 12px; cursor: pointer; letter-spacing: 0.3px;
+    transition: background 0.15s, color 0.15s;
+  }
+  .tabbtn:hover { color: var(--text); }
+  .tabbtn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .tabpanel .block { margin-bottom: 0; border-top: none; }
+
+  header {
+    padding: 22px 28px 18px; border-bottom: 1px solid var(--panel-border);
+    background: linear-gradient(180deg, var(--bg-raised), var(--bg));
+    /* not pinned: it is the tallest thing on the page, so it scrolls away and only the tab bar (.stickyNav) stays.
+       Download and the Save check stay reachable from the status bar at the bottom. */
+    position: relative; z-index: 50;
+  }
+  h1 {
+    font-family: var(--display); font-weight: 700; font-size: 26px; letter-spacing: 0.5px;
+    margin: 0 0 14px; color: var(--text);
+  }
+  h1 .rest { color: var(--accent-bright); }
+  .subtitle { color: var(--text-dim); font-size: 12.5px; margin-bottom: 16px; }
+
+  .loadbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .loadchip {
+    display: flex; align-items: center; gap: 8px; padding: 7px 12px;
+    border: 1px solid var(--panel-border); background: var(--panel);
+    font-size: 12px; color: var(--text-dim); cursor: pointer; user-select: none;
+    transition: border-color 0.15s, color 0.15s;
+  }
+  .loadchip:hover { border-color: var(--panel-border-bright); color: var(--text); }
+  .loadchip.ok { border-color: var(--good); color: var(--good-bright); }
+  .loadchip .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--text-faint); flex: none; }
+  .loadchip.ok .dot { background: var(--good-bright); }
+  .loadchip input[type=file] { display: none; }
+  .loadbar .sep { width: 1px; height: 20px; background: var(--panel-border); margin: 0 4px; }
+
+  button.action {
+    padding: 7px 14px; border: 1px solid var(--accent); background: transparent; color: var(--accent-bright);
+    font-family: var(--mono); font-size: 12px; cursor: pointer; letter-spacing: 0.3px;
+    transition: background 0.15s, color 0.15s;
+  }
+  button.action:hover:not(:disabled) { background: var(--accent); color: #fff0ee; }
+  button.action:disabled { opacity: 0.35; cursor: not-allowed; }
+  /* a two-click button waiting for its confirming click: filled and pulsing, so the armed state can't be missed */
+  button.armed, button.armed:hover:not(:disabled) { background: var(--accent); color: #fff; border-color: var(--accent-bright); animation: armedPulse 1s ease-in-out infinite alternate; }
+  @keyframes armedPulse { from { box-shadow: 0 0 0 0 rgba(214,57,44,0.55); } to { box-shadow: 0 0 0 5px rgba(214,57,44,0); } }
+  @media (prefers-reduced-motion: reduce) { button.armed { animation: none; } }
+  button.subtle {
+    padding: 5px 10px; border: 1px solid var(--panel-border); background: var(--panel); color: var(--text-dim);
+    font-family: var(--mono); font-size: 11.5px; cursor: pointer;
+  }
+  button.subtle:hover { border-color: var(--panel-border-bright); color: var(--text); }
+
+  main { max-width: 1180px; margin: 0 auto; padding: 24px 28px 80px; }
+  #app-locked { color: var(--text-dim); padding: 60px 0; text-align: center; font-size: 13px; }
+  #app-locked .big { font-family: var(--display); font-size: 20px; color: var(--text); margin-bottom: 10px; }
+
+  .block {
+    border: 1px solid var(--panel-border); background: var(--panel); margin-bottom: 20px;
+  }
+  .block-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 16px; border-bottom: 1px solid var(--panel-border);
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+  }
+  .block-head .eyebrow { font-size: 10px; letter-spacing: 1.5px; color: var(--accent-bright); text-transform: uppercase; }
+  .block-head h2 { font-family: var(--display); font-size: 17px; margin: 2px 0 0; font-weight: 700; }
+  .block-body { padding: 16px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+  .field label { display: block; font-size: 10.5px; color: var(--text-dim); letter-spacing: 0.4px; text-transform: uppercase; margin-bottom: 4px; }
+  .field input[type=number], .field input[type=text] {
+    width: 100%; background: var(--bg); border: 1px solid var(--panel-border); color: var(--text);
+    padding: 7px 8px; font-family: var(--mono); font-size: 13px;
+  }
+  .field input:focus { outline: none; border-color: var(--accent); }
+  /* Account tab: every box in a row the same height, one line of note under each, labels on one line */
+  .acctRow { align-items: start; }
+  .acctRow .field label { display: flex; align-items: center; gap: 6px; min-height: 24px; white-space: nowrap; }
+  .acctRow .field input, .acctRow .field select, .acctRow .valBox { box-sizing: border-box; height: 34px; }
+  .acctRow .valBox { display: flex; align-items: center; gap: 8px; background: var(--bg); border: 1px solid var(--panel-border); padding: 7px 8px; font-family: var(--mono); font-size: 13px; overflow: hidden; }
+  .acctRow .capNote { margin: 4px 0 0; min-height: 13px; }
+
+  .charTabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .charTab {
+    padding: 6px 12px; border: 1px solid var(--panel-border); background: var(--bg); color: var(--text-dim);
+    cursor: pointer; font-size: 12px;
+  }
+  .charTab.active { border-color: var(--accent); color: var(--accent-bright); background: rgba(168,41,31,0.1); }
+
+  .slotRow {
+    display: grid; grid-template-columns: 100px 1fr 90px 70px 34px; gap: 8px; align-items: center;
+    padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+  .slotRow .slotname { font-size: 11px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.4px; }
+  .slotRow .statline { font-size: 10.5px; color: var(--text-faint); grid-column: 2 / 6; margin-top: 2px; }
+
+  .searchwrap { position: relative; }
+  .searchwrap input { width: 100%; }
+  .acdrop {
+    position: absolute; top: 100%; left: 0; right: 0; z-index: 40; max-height: 260px; overflow-y: auto;
+    background: #0d0d0d; border: 1px solid var(--panel-border-bright); display: none;
+  }
+  .acdrop.open { display: block; }
+  .jdTable { width: 100%; border-collapse: collapse; table-layout: fixed; font-family: var(--mono); font-size: 11.5px; }
+  .warnNote { font-size: 11px; padding: 8px 10px; border: 1px solid var(--warn); color: var(--warn); margin-bottom: 10px; }
+  .capNote { font-size: 10.5px; color: var(--text-faint); margin: 4px 0 12px; }
+  summary { list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::marker { display: none; content: ""; }
+  .subDetails { border: 1px solid var(--panel-border); margin-bottom: 10px; background: var(--bg); }
+  .subDetails > summary { padding: 8px 10px; cursor: pointer; font-size: 11px; color: var(--text-dim); }
+  .subDetails > summary:hover { color: var(--text); }
+  .toast {
+    position: fixed; bottom: 64px; right: 18px; background: var(--panel); border: 1px solid var(--good);
+    color: var(--good-bright); padding: 10px 16px; font-size: 12px; z-index: 100; opacity: 0; transform: translateY(8px);
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+  .toast.error { border-color: var(--accent); color: var(--accent-bright); }
+
+  .psnNote { font-size: 11.5px; color: var(--text-dim); max-width: 420px; line-height: 1.4; }
+  /* header drop-down menus (Guides, other download formats): .open on .hmenu shows its .hmenuPop */
+  .hmenu { position: relative; display: inline-flex; }
+  .hmenuPop { position: absolute; left: 0; top: calc(100% + 4px); z-index: 400; display: none; flex-direction: column; gap: 6px; min-width: 260px; max-width: 92vw; padding: 8px; background: var(--panel); border: 1px solid var(--panel-border-bright); box-shadow: 0 8px 24px rgba(0,0,0,.45); }
+  .hmenu.open .hmenuPop { display: flex; }
+  .hmenuPop > button { text-align: left; }
+  /* ===== UI pack (2026-10-08): groups, search, status bar, changes drawer, hints, light theme ===== */
+  .grpbar { display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 9px; margin-bottom: 8px; border-bottom: 1px solid var(--panel-border); }
+  .grpbtn { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px 7px 9px; border: 1px solid var(--panel-border); background: rgba(255,255,255,0.025); color: var(--text-dim); font-family: var(--mono); font-size: 13px; letter-spacing: 0.3px; cursor: pointer; border-radius: 3px; transition: background 0.15s, color 0.15s, border-color 0.15s; }
+  .grpbtn:hover { color: var(--text); border-color: var(--panel-border-bright); background: rgba(255,255,255,0.05); }
+  .grpbtn.active { background: rgba(214,57,44,0.14); color: var(--text); border-color: var(--accent); box-shadow: inset 0 -2px 0 var(--accent-bright); }
+  /* the group's number key, as a small key cap */
+  .grpKey { display: inline-flex; align-items: center; justify-content: center; min-width: 17px; height: 17px; padding: 0 3px; border: 1px solid var(--panel-border-bright); border-radius: 3px; font-size: 10px; color: var(--text-faint); line-height: 1; }
+  .grpbtn.active .grpKey { border-color: var(--accent-bright); color: var(--accent-bright); }
+  .tabbtn[data-tab-btn]:not(.ingroup) { display: none; }
+  #statusbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: none; align-items: center; gap: 12px; flex-wrap: wrap; padding: 7px 18px; background: var(--bg-raised); border-top: 1px solid var(--panel-border-bright); font-size: 12px; }
+  #statusbar .sbsep { width: 1px; height: 16px; background: var(--panel-border); }
+  #statusbar .sbfile { color: var(--text-dim); max-width: 48ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #statusbar .sbdirty { color: var(--warn); font-weight: bold; }
+  #statusbar .sbclean { color: var(--text-dim); }
+  #statusbar .sbok { color: var(--good-bright); }
+  #statusbar .sbprob { color: var(--accent-bright); font-weight: bold; }
+  #statusbar .sbspace { flex: 1; }
+  #statusbar .sbbtns { display: flex; gap: 8px; margin-left: auto; }
+  main { padding-bottom: 64px; }   /* room for the fixed status bar, and no more: extra padding made short pages scroll */
+
+  #chg-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(560px, 100vw); z-index: 900; background: var(--panel); border-left: 1px solid var(--panel-border-bright); box-shadow: -10px 0 30px rgba(0,0,0,.5); display: none; flex-direction: column; }
+  #chg-drawer .dhead { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--panel-border); }
+  #chg-drawer .dhead h2 { margin: 0; font-size: 18px; flex: 1; font-family: var(--display); }
+  #chg-drawer .dbody { flex: 1; overflow: auto; padding: 12px 16px; }
+  #chg-drawer .dfoot { padding: 10px 16px; border-top: 1px solid var(--panel-border); display: flex; gap: 8px; flex-wrap: wrap; }
+  #chg-drawer li { display: flex; gap: 8px; align-items: baseline; margin: 3px 0; }
+  #chg-drawer li .ltxt { flex: 1; }
+  #chg-drawer .undoBtn { padding: 1px 8px; font-size: 11px; }
+  #chg-drawer .pend { border: 1px solid var(--accent); padding: 8px 10px; margin-bottom: 12px; }
+  #chg-drawer .pend .prow { display: flex; gap: 8px; align-items: center; margin: 4px 0; font-size: 12px; }
+  #chg-drawer .pend .prow span { flex: 1; }
+
+  #drop-veil { position: fixed; inset: 0; z-index: 2000; background: rgba(168,41,31,.35); border: 4px dashed var(--accent-bright); display: none; align-items: center; justify-content: center; font-size: 26px; color: #fff; pointer-events: none; text-shadow: 0 2px 8px #000; }
+  #btn-theme, #btn-keys { min-width: 38px; }
+  html[data-theme="light"] {
+    --bg: #f4f1ec; --bg-raised: #ffffff; --panel: #ffffff; --panel-border: #cfc8bd; --panel-border-bright: #a79f92;
+    --text: #1d1b18; --text-dim: #55504a; --text-faint: #7d776e; --accent: #a8291f; --accent-bright: #b3281c;
+    --good: #1d1b18; --good-bright: #12652b; --warn: #b3281c;
+  }
+  html[data-theme="light"] { --bgtint1: rgba(244,241,236,0.82); --bgtint2: rgba(244,241,236,0.88); }
+  html[data-theme="light"] header { background: linear-gradient(180deg, #ffffff, #f4f1ec); }
+  .stickyNav { background: linear-gradient(180deg, var(--bg-raised), var(--panel)); border: 1px solid var(--panel-border); border-top: 2px solid var(--accent); padding: 9px 10px 0; }
+  .stickyNav .tabbar { margin-bottom: 0; border-bottom: none; }
+  .stickyNav .tabbtn { border-radius: 3px 3px 0 0; background: rgba(255,255,255,0.025); }
+  .stickyNav .tabbtn:hover { background: rgba(255,255,255,0.06); }
+  .stickyNav .tabbtn.active { background: var(--accent); }
+  /* The pinned tab bar stays at the top of the window once the header has scrolled away (--hdrh is the height of a
+     pinned header, which is now always 0). Its own bottom padding replaces the tab row's margin, which used to fall
+     outside the bar and let the page show right under the tabs. (It no longer carries a solid strip above itself: that
+     hid a gap under a pinned header, and with the header scrolling away it only painted over the Save check box's
+     bottom edge.) */
+  @media (min-width: 641px) {
+    .stickyNav { position: sticky; top: calc(var(--hdrh, 0px) - 1px); z-index: 45; box-shadow: 0 6px 8px -6px rgba(0,0,0,.45); }
+  }
+  .healthRow, .block, .block-head { scroll-margin-top: 110px; }   /* jumps land below the pinned tab bar */
+  .tabbtn.dirty::after, .grpbtn.dirty::after { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--warn); margin-left: 7px; vertical-align: middle; }
+  .tabbtn.dirty.active::after, .grpbtn.dirty.active::after { background: #fff; box-shadow: 0 0 0 1px var(--warn); }
+  .linkbtn { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline dotted; cursor: pointer; min-height: 0 !important; }
+  .linkbtn:hover { text-decoration: underline; }

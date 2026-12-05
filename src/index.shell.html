@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LET IT DIE apiparams &amp; locdat Editor</title>
+<style>
+@@INCLUDE(styles.css)@@
+</style>
+</head>
+<body>
+
+<header>
+  <h1>LET IT DIE <span class="rest">apiparams &amp; locdat Editor</span></h1>
+  <div class="loadbar">
+    <label class="loadchip" id="chip-api"><span class="dot"></span><span id="api-label">Load apiparams.json</span><input type="file" id="file-api" accept=".json"></label>
+    <label class="loadchip" id="chip-loc"><span class="dot"></span><span id="loc-label">Load locdat.json</span><input type="file" id="file-loc" accept=".json"></label>
+    <div class="sep"></div>
+    <button class="action" id="btn-dl-api" disabled title="Download the edited apiparams.json">⬇ apiparams.json</button>
+    <button class="action" id="btn-dl-loc" disabled title="Download the edited locdat.json">⬇ locdat.json</button>
+    <button class="subtle" id="btn-theme" title="Switch theme">☀</button>
+  </div>
+</header>
+
+<main>
+  <div id="app-locked">
+    <div class="big">Load apiparams.json and/or locdat.json</div>
+    <div>Click the buttons above or drop the files anywhere on this page. Nothing leaves your computer.</div>
+  </div>
+  <div id="app" style="display:none;">
+    <div class="stickyNav"><div class="tabbar" id="tabbar"></div></div>
+    <div id="panel" class="block" style="border-top:none;"><div class="block-body" id="panel-body"></div></div>
+  </div>
+</main>
+
+<div class="toast" id="toast"></div>
+<div id="statusbar" role="status"><span class="sbfile" id="sb-file"></span><span class="sbsep"></span><span id="sb-state"></span><span class="sbspace"></span><span class="sbbtns"><button class="subtle" id="sb-chg" title="See and undo what you changed (C)">Changes</button></span></div>
+<aside id="chg-drawer" aria-label="Changes"></aside>
+<div id="drop-veil">Drop apiparams.json / locdat.json here</div>
+
+<script>
+@@INCLUDE(js/01-core.js)@@
+@@INCLUDE(js/02-meta.js)@@
+@@INCLUDE(js/03-ui.js)@@
+@@INCLUDE(js/04-tabs.js)@@
+@@INCLUDE(js/05-startup.js)@@
+</script>
+</body>
+</html>
