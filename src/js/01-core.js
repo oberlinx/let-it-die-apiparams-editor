@@ -1,14 +1,15 @@
-// LET IT DIE apiparams & locdat editor: core state, file format, change tracking, lookups.
+// ==== Core: loaded files, file format, change tracking, name lookups ====
 // The two files are plain JSON. On load we remember exactly how the file was written (indent, line endings, whether
 // "/" and non-ASCII characters are escaped) so that Download writes it back the same way: with no edits the download
 // is byte-for-byte identical to what was loaded, and an edit only changes the values you touched.
 'use strict';
 
-// FILES.api / FILES.loc: { name, size, text, data (edited copy), orig (as loaded, never changed), fmt, roundTrips }
+// FILES.api / FILES.loc: { name, size, text (as loaded), data (edited copy), orig (as loaded, never changed), fmt, roundTrips, loadedAt }
 const FILES = { api: null, loc: null };
 // Every edit, keyed by file + path. before = value as loaded, after = current value.
 const CHANGES = new Map();
-
+// Signature of the changes at the last download, per file, so the status bar can say "downloaded".
+const DL_SIG = { api: null, loc: null };
 const KIND_LABEL = { api: 'apiparams.json', loc: 'locdat.json' };
 
 function detectKind(obj) {
@@ -18,21 +19,23 @@ function detectKind(obj) {
   }
   return null;
 }
+function parseJsonText(text, name) {
+  try { return JSON.parse(text.charCodeAt(0) === 0xFEFF ? text.slice(1) : text); }
+  catch (e) { throw new Error(name + ' is not valid JSON: ' + e.message); }
+}
 
 function detectFormat(text) {
   const nl = text.includes('\r\n') ? '\r\n' : '\n';
   const m = /^﻿?[\[{]\r?\n([ \t]+)/.exec(text);
-  const compact = !/^﻿?[\[{]\r?\n/.test(text);
   return {
     bom: text.charCodeAt(0) === 0xFEFF,
-    nl, indent: m ? m[1] : '    ', compact,
+    nl, indent: m ? m[1] : '    ', compact: !/^﻿?[\[{]\r?\n/.test(text),
     escSlash: text.includes('\\/') || !/"[^"\n]*\/[^"\n]*"/.test(text),
     escUnicode: !/[^\x00-\x7f]/.test(text),
     trailingNl: /\r?\n$/.test(text),
     colon: /"\s*:\s/.test(text.slice(0, 2000)) ? ': ' : ':'
   };
 }
-
 function escStr(s, f) {
   let o = '"';
   for (let i = 0; i < s.length; i++) {
@@ -50,7 +53,7 @@ function escStr(s, f) {
   }
   return o + '"';
 }
-
+// serialize(): the file's text, written the way the loaded file was.
 function serialize(v, f) {
   const parts = [];
   const nl = f.compact ? '' : f.nl, ind = f.compact ? '' : f.indent, colon = f.compact ? ':' : f.colon;
@@ -80,15 +83,15 @@ function serialize(v, f) {
   return s;
 }
 
+// loadText(): make a loaded file current. data may be passed when it was already parsed.
 function loadText(text, name, data) {
-  if (data === undefined) try { data = JSON.parse(text.charCodeAt(0) === 0xFEFF ? text.slice(1) : text); }
-  catch (e) { throw new Error(name + ' is not valid JSON: ' + e.message); }
+  if (data === undefined) data = parseJsonText(text, name);
   const kind = detectKind(data);
   if (!kind) throw new Error(name + " doesn't look like apiparams or locdat (no const_ints / items, or loc / sbt, at the top).");
   const fmt = detectFormat(text);
-  const f = { name, size: text.length, data, orig: JSON.parse(JSON.stringify(data)), fmt, roundTrips: serialize(data, fmt) === text };
-  FILES[kind] = f;
+  FILES[kind] = { name, size: text.length, text, data, orig: JSON.parse(JSON.stringify(data)), fmt, roundTrips: serialize(data, fmt) === text, loadedAt: Date.now() };
   for (const k of [...CHANGES.keys()]) if (k.startsWith(kind + '|')) CHANGES.delete(k);
+  DL_SIG[kind] = null;
   if (kind === 'loc') buildLocIndex();
   buildEntityIndex();
   return kind;
@@ -102,7 +105,9 @@ function chgKey(kind, path) { return kind + '|' + JSON.stringify(path); }
 function same(a, b) { return a === b || JSON.stringify(a) === JSON.stringify(b); }
 function clone(v) { return v === undefined ? v : JSON.parse(JSON.stringify(v)); }
 
-// Write one value and record it. label: a readable name for the Changes list.
+// setValue(): write one value and record it. label: a readable name for the Changes list.
+// Inside batch() the screen is refreshed once at the end rather than after every value.
+let BATCH = 0;
 function setValue(kind, path, val, label) {
   const f = FILES[kind]; if (!f) return;
   setAt(f.data, path, clone(val));
@@ -110,27 +115,30 @@ function setValue(kind, path, val, label) {
   if (same(before, val)) CHANGES.delete(key);
   else {
     const prev = CHANGES.get(key);
-    CHANGES.set(key, { kind, path, before: clone(before), after: clone(val), label: label || (prev && prev.label) || pathStr(path) });
+    CHANGES.set(key, { kind, path, before: clone(before), after: clone(val), label: label || (prev && prev.label) || pathStr(path), at: Date.now() });
   }
   // an edit inside something that already has a whole-value change (or the reverse) is folded into one entry
-  for (const [k, c] of [...CHANGES]) {
-    if (k === key || c.kind !== kind) continue;
+  for (const [k, c] of CHANGES) {
+    if (k === key || c.kind !== kind || c.path[0] !== path[0]) continue;
     const a = c.path, b = path;
-    const aInB = a.length > b.length && b.every((p, i) => a[i] === p);
-    const bInA = b.length > a.length && a.every((p, i) => b[i] === p);
-    if (aInB) CHANGES.delete(k);
-    if (bInA) { CHANGES.delete(key); const now = getAt(f.data, a); if (same(now, c.before)) CHANGES.delete(k); else c.after = clone(now); }
+    if (a.length > b.length && b.every((p, i) => a[i] === p)) CHANGES.delete(k);
+    else if (b.length > a.length && a.every((p, i) => b[i] === p)) {
+      CHANGES.delete(key);
+      const now = getAt(f.data, a);
+      if (same(now, c.before)) CHANGES.delete(k); else c.after = clone(now);
+    }
   }
-  onChanged();
+  if (!BATCH) onChanged();
 }
+function batch(fn) { BATCH++; try { fn(); } finally { BATCH--; } if (!BATCH) onChanged(); }
 function undoChange(key) {
   const c = CHANGES.get(key); if (!c) return;
   setAt(FILES[c.kind].data, c.path, clone(c.before));
-  CHANGES.delete(key); onChanged();
+  CHANGES.delete(key); if (!BATCH) onChanged();
 }
 function isChanged(kind, path) {
-  const key = chgKey(kind, path);
-  if (CHANGES.has(key)) return true;
+  if (!FILES[kind]) return false;
+  if (CHANGES.has(chgKey(kind, path))) return true;
   for (const c of CHANGES.values()) if (c.kind === kind && c.path.length < path.length && c.path.every((p, i) => path[i] === p)) return !same(getAt(FILES[kind].data, path), getAt(FILES[kind].orig, path));
   return false;
 }
@@ -139,6 +147,7 @@ function changeCount(kind, prefix) {
   for (const c of CHANGES.values()) if ((!kind || c.kind === kind) && (!prefix || prefix.every((p, i) => c.path[i] === p))) n++;
   return n;
 }
+function changeSig(kind) { return JSON.stringify([...CHANGES.values()].filter(c => c.kind === kind).map(c => [c.path, c.after])); }
 
 // ---- text lookups (locdat) ----
 // apiparams names point into locdat as "SECTION.TXT_ID" (e.g. items[].name = "REWARDBOX.TXT_ITBACK").
@@ -159,7 +168,7 @@ const LOC_KEY_RE = /^[A-Z0-9_]+\.[A-Za-z0-9_]+$/;
 // ---- id lookups (apiparams) ----
 // Many tables have an id and a name: items.itemId, pts.id, skls.id, quests.qid ... Any cell holding one of those ids
 // shows the thing's name under it.
-let ENTITY = new Map();   // id -> { table, row, name }
+let ENTITY = new Map();   // id -> { table, row, nameField }
 const ID_FIELDS = ['id', 'itemId', 'qid', 'areaid', 'flrid', 'music_id', 'catid'];
 const NAME_FIELDS = ['name', 'c_name', 'title', 'bname', 'channel_name'];
 function buildEntityIndex() {
@@ -181,7 +190,7 @@ function entityName(id) {
   // blueprints (items ITMP_xxx, name "RMAP") are named after the part they make: ITMP_ARM_WP001_001U -> PT_ARM_WP001_001
   if (/^ITMP_/.test(id)) {
     const pt = 'PT_' + id.slice(5), alt = pt.replace(/U$/, '');
-    const pn = (ENTITY.has(pt) && pt !== id && entityName(pt)) || (ENTITY.has(alt) && entityName(alt));
+    const pn = (ENTITY.has(pt) && entityName(pt)) || (ENTITY.has(alt) && entityName(alt));
     if (pn) return 'Blueprint: ' + pn;
   }
   return n;
@@ -194,16 +203,3 @@ function resolveCell(v) {
   return null;
 }
 function oneLine(s, n) { s = String(s).replace(/\s*\n\s*/g, ' ⏎ '); return n && s.length > n ? s.slice(0, n - 1) + '…' : s; }
-
-// ---- download ----
-function downloadKind(kind) {
-  const f = FILES[kind]; if (!f) return;
-  const text = serialize(f.data, f.fmt);
-  const blob = new Blob([text], { type: 'application/json' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob); a.download = f.name || KIND_LABEL[kind];
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-  const n = changeCount(kind);
-  toast('Downloaded ' + a.download + (n ? ' with ' + n + ' change' + (n === 1 ? '' : 's') : ' (no changes)'));
-}

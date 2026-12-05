@@ -2,6 +2,7 @@
   /* ===== apiparams / locdat editor ===== */
   body { min-height: 100vh; }
   main { max-width: 1400px; }
+  .tabpanel .block { border-top: none; }
   select { background: var(--bg); color: var(--text); border: 1px solid var(--panel-border); padding: 6px 8px; font-family: var(--mono); font-size: 12px; }
   input[type=text].inp, input[type=search].inp { background: var(--bg); color: var(--text); border: 1px solid var(--panel-border); padding: 7px 9px; font-family: var(--mono); font-size: 12.5px; }
   .inp:focus, select:focus { outline: none; border-color: var(--accent); }
@@ -16,6 +17,20 @@
   .guess { color: #e6b86a; font-size: 10.5px; border: 1px dotted #e6b86a; padding: 0 4px; margin-left: 6px; white-space: nowrap; }
   html[data-theme="light"] .guess { color: #8a5a00; border-color: #8a5a00; }
 
+  .nameCell { min-width: 220px; padding: 4px 8px !important; }
+  .nmWrap { display: flex; align-items: center; gap: 4px; }
+  .nm { font-size: 12.5px; color: var(--text); }
+  .nameCell .res { padding: 0; }
+  .dotChg { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--warn); margin-left: 6px; vertical-align: middle; }
+  tr.detailRow > td { background: var(--panel) !important; padding: 10px 12px 14px !important; border-bottom: 1px solid var(--panel-border-bright); }
+  .detailGrid { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; }
+  .detailGrid .field label { text-transform: none; letter-spacing: 0; font-size: 11px; }
+  .detailGrid input.cell, .cellBox input.cell { width: 100%; background: var(--bg); border: 1px solid var(--panel-border); color: var(--text); padding: 5px 7px; font-family: var(--mono); font-size: 12px; }
+  .detailGrid .nestBtn { width: 100%; max-width: none; }
+  .cellBox.changed input.cell, .cellBox.changed .txtArea, .cellBox.changed .nestBtn { border-color: var(--warn) !important; background: rgba(232,72,58,0.10) !important; }
+  .cellBox.bad input.cell { border-color: #ff3b3b !important; }
+  .subTab .faint { margin-left: 4px; }
+  .subTabs { flex-wrap: wrap; }
   /* overview */
   .ovGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; }
   .ovCard { border: 1px solid var(--panel-border); background: var(--bg); padding: 9px 11px; cursor: pointer; }

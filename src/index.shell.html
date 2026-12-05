@@ -13,37 +13,47 @@
 <header>
   <h1>LET IT DIE <span class="rest">apiparams &amp; locdat Editor</span></h1>
   <div class="loadbar">
-    <label class="loadchip" id="chip-api"><span class="dot"></span><span id="api-label">Load apiparams.json</span><input type="file" id="file-api" accept=".json"></label>
-    <label class="loadchip" id="chip-loc"><span class="dot"></span><span id="loc-label">Load locdat.json</span><input type="file" id="file-loc" accept=".json"></label>
+    <label class="loadchip" id="chip-api"><span class="dot"></span><span id="api-label">1. Load apiparams.json</span><input type="file" id="file-api" accept=".json"></label>
+    <label class="loadchip" id="chip-loc"><span class="dot"></span><span id="loc-label">2. Load locdat.json</span><input type="file" id="file-loc" accept=".json"></label>
     <div class="sep"></div>
-    <button class="action" id="btn-dl-api" disabled title="Download the edited apiparams.json">⬇ apiparams.json</button>
-    <button class="action" id="btn-dl-loc" disabled title="Download the edited locdat.json">⬇ locdat.json</button>
-    <button class="subtle" id="btn-theme" title="Switch theme">☀</button>
+    <span class="hmenu splitBtn"><button class="action" id="btn-download" disabled title="Review your changes, then download the edited files (Ctrl+S)">⬇ Download</button><button class="action hmenuBtn" id="btn-download-more" disabled aria-haspopup="true" aria-expanded="false" title="Download one file">▾</button>
+      <div class="hmenuPop" role="menu"><button class="subtle" id="btn-dl-api" role="menuitem" disabled>⬇ apiparams.json only</button><button class="subtle" id="btn-dl-loc" role="menuitem" disabled>⬇ locdat.json only</button></div></span>
+    <button class="subtle" id="btn-report" disabled title="A summary of the loaded files, your changes and the File check, to paste when asking for help">📋 File report</button>
+    <span class="qswrap"><input id="qs" type="text" placeholder="Search tabs, tables &amp; names (Ctrl+K)" autocomplete="off" aria-label="Search tabs, tables and names"><div id="qs-drop"></div></span>
+    <span class="hmenu moreMenu"><button class="subtle hmenuBtn" id="btn-more" aria-haspopup="true" aria-expanded="false" title="Recent files, download history, shortcuts, tour and theme">More ▾</button>
+      <div class="hmenuPop" role="menu"><button class="subtle" id="btn-recent" role="menuitem" title="The last files you loaded, kept in this browser">📂 Recent files</button><button class="subtle" id="btn-history" role="menuitem" title="Files you downloaded with this editor, kept in this browser">🕘 Download history</button><button class="subtle" id="btn-keys" role="menuitem" title="Keyboard shortcuts (?)">⌨<span class="moreLbl"> Keyboard shortcuts</span></button><button class="subtle" id="btn-tour" role="menuitem" title="A short tour of the editor">Take the tour</button><button class="subtle" id="btn-theme" role="menuitem" title="Switch theme">☀</button></div></span>
+    <span class="hmenu"><button class="subtle hmenuBtn" id="btn-guides" aria-haspopup="true" aria-expanded="false" title="Step-by-step guides">📖 Guides ▾</button>
+      <div class="hmenuPop" role="menu"><button class="subtle" id="btn-guide-edit" role="menuitem" title="Step by step: back up, load, edit, check, download">🛠️ How to edit the files</button><button class="subtle" id="btn-guide-files" role="menuitem" title="What is in apiparams.json and locdat.json">📄 What's in these files</button>
+        <div class="psnNote">Save editing lives in the <a href="https://oberlinx.github.io/let-it-die-save-editor/" target="_blank" rel="noopener">LET IT DIE Offline Editor</a>.</div></div></span>
   </div>
 </header>
 
 <main>
   <div id="app-locked">
-    <div class="big">Load apiparams.json and/or locdat.json</div>
-    <div>Click the buttons above or drop the files anywhere on this page. Nothing leaves your computer.</div>
+    <div class="big">Load apiparams.json and locdat.json</div>
+    <div>Either one works on its own; with both loaded, ids show their English names. Drop the files anywhere on this page. Nothing leaves your computer.</div>
   </div>
-  <div id="app" style="display:none;">
-    <div class="stickyNav"><div class="tabbar" id="tabbar"></div></div>
-    <div id="panel" class="block" style="border-top:none;"><div class="block-body" id="panel-body"></div></div>
-  </div>
+  <div id="app" style="display:none;"></div>
 </main>
 
 <div class="toast" id="toast"></div>
-<div id="statusbar" role="status"><span class="sbfile" id="sb-file"></span><span class="sbsep"></span><span id="sb-state"></span><span class="sbspace"></span><span class="sbbtns"><button class="subtle" id="sb-chg" title="See and undo what you changed (C)">Changes</button></span></div>
+<div id="statusbar" role="status"><span class="sbfile" id="sb-file"></span><span class="sbsep"></span><span id="sb-state"></span><span class="sbsep"></span><button class="linkbtn" id="sb-check" title="Jump to the next problem (click again for the next one)"></button><span class="sbspace"></span><span class="sbbtns"><button class="subtle" id="sb-chg" title="See and undo what you changed (C)">Changes</button><button class="action" id="sb-dl" title="Review changes and download (Ctrl+S)">⬇ Download</button></span></div>
 <aside id="chg-drawer" aria-label="Changes"></aside>
 <div id="drop-veil">Drop apiparams.json / locdat.json here</div>
 
+<script id="icon-atlas-data" type="application/json">@@INCLUDE(data/icon-atlas.json)@@</script>
+<script id="decal-atlas-data" type="application/json">@@INCLUDE(data/decal-atlas.json)@@</script>
 <script>
 @@INCLUDE(js/01-core.js)@@
 @@INCLUDE(js/02-meta.js)@@
-@@INCLUDE(js/03-ui.js)@@
-@@INCLUDE(js/04-tabs.js)@@
-@@INCLUDE(js/05-startup.js)@@
+@@INCLUDE(js/03-icons.js)@@
+@@INCLUDE(js/04-ui.js)@@
+@@INCLUDE(js/05-view.js)@@
+@@INCLUDE(js/06-tabs.js)@@
+@@INCLUDE(js/07-check.js)@@
+@@INCLUDE(js/08-storage.js)@@
+@@INCLUDE(js/09-download.js)@@
+@@INCLUDE(js/10-startup.js)@@
 </script>
 </body>
 </html>
