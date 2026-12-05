@@ -175,7 +175,7 @@ TAB_AFTER.find = () => {
 };
 // jumpTo(): show the place a path points at.
 function jumpTo(kind, p) {
-  if (kind === 'api' && FILES.api && accountJump(p)) return;
+  if (kind === 'api' && FILES.api && (accountJump(p) || itemsJump(p))) return;
   if (kind === 'api' && FILES.api && Array.isArray(FILES.api.data[p[0]]) && typeof p[1] === 'number') {
     const t = p[0];
     if (CONST_TABLES[t]) { CONST_STATE.q = FILES.api.data[t][p[1]].id; CONST_STATE.type = 'all'; CONST_STATE.onlyChanged = false; return showTab('consts'); }
