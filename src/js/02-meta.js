@@ -3,7 +3,7 @@
 
 // The six top-level sections, like the save editor's five (number keys 1-6).
 const TAB_GROUPS = [
-  { id: 'rules', label: 'Game Rules' },
+  { id: 'account', label: 'Account' },
   { id: 'items', label: 'Items' },
   { id: 'fighters', label: 'Fighters' },
   { id: 'run', label: 'Run & Floors' },
@@ -98,12 +98,12 @@ const V = {
 
 // TABS: id, label, group, keywords (for search), and what the tab shows: views (tables), or its own render.
 const TABS = [
-  { id: 'consts', label: 'Constants', group: 'rules', needs: 'api', keywords: 'const ints floats strs rules settings numbers version', render: () => renderConsts() },
-  { id: 'banks', label: 'Banks & Base', group: 'rules', needs: 'api', keywords: 'safe tank spirit kill coin bank prison restroom freezer upgrade', views: ['safe', 'tank', 'prison', 'freezer', 'waiting'] },
-  { id: 'events', label: 'Events & Dates', group: 'rules', needs: 'api', keywords: 'event schedule season date sale discount gacha time', views: ['events', 'discount', 'gachas'] },
-  { id: 'hub', label: 'Waiting Room', group: 'rules', needs: 'api', keywords: 'hub customise waiting room hair', views: ['hub', 'hair'] },
-  { id: 'radio', label: 'Radio', group: 'rules', needs: 'api', keywords: 'radio music song channel', views: ['radio_music', 'radio_channel'] },
-  { id: 'header', label: 'File header', group: 'rules', keywords: 'av dv env ctime version header', render: () => renderHeader() },
+  { id: 'account', label: 'Account', group: 'account', needs: 'api', keywords: 'account server version tdm rank team bank safe tank kill coins splithium bloodnium cap mastery weapon restroom prison', render: () => renderAccount(), dirty: () => accountDirty() },
+  { id: 'consts', label: 'Constants', group: 'account', needs: 'api', keywords: 'const ints floats strs rules settings numbers version', render: () => renderConsts() },
+  { id: 'banks', label: 'Base upgrades', group: 'account', needs: 'api', keywords: 'freezer upgrade waiting reduce', views: ['freezer', 'waiting'] },
+  { id: 'events', label: 'Events & Dates', group: 'account', needs: 'api', keywords: 'event schedule season date sale discount gacha time', views: ['events', 'discount', 'gachas'] },
+  { id: 'hub', label: 'Waiting Room', group: 'account', needs: 'api', keywords: 'hub customise waiting room hair', views: ['hub', 'hair'] },
+  { id: 'radio', label: 'Radio', group: 'account', needs: 'api', keywords: 'radio music song channel', views: ['radio_music', 'radio_channel'] },
   { id: 'items', label: 'Items', group: 'items', needs: 'api', keywords: 'materials blueprint price buy sell', views: ['items', 'prdprcs'] },
   { id: 'shop', label: 'Shop', group: 'items', needs: 'api', keywords: 'shop lineup stock price death metal bloodnium sale', views: ['shop'] },
   { id: 'parts', label: 'Weapons & Armor', group: 'items', needs: 'api', keywords: 'weapon armour armor part durability attack defence', views: ['pts', 'ptarmtps', 'ptarms', 'partsrankp'] },
@@ -112,7 +112,6 @@ const TABS = [
   { id: 'stews', label: 'Mushrooms & Stews', group: 'items', needs: 'api', keywords: 'mushroom beast stew effect', views: ['msrs', 'msrefcs', 'bsts', 'bstefcs'] },
   { id: 'bags', label: 'Mystery Bags', group: 'items', needs: 'api', keywords: 'mystery bag', views: ['bags'] },
   { id: 'fighters', label: 'Fighters', group: 'fighters', needs: 'api', keywords: 'fighter body grade level stats limit break exp', views: ['bodies', 'bodylvl', 'bodyexp', 'limitbreak'] },
-  { id: 'mastery', label: 'Mastery', group: 'fighters', needs: 'api', keywords: 'weapon mastery reward', views: ['mastery'] },
   { id: 'quests', label: 'Quests', group: 'fighters', needs: 'api', keywords: 'quest reward', views: ['quests'] },
   { id: 'jackals', label: 'Jackals', group: 'fighters', needs: 'api', keywords: 'jackal', views: ['jackals', 'jklstats'] },
   { id: 'tdm', label: 'TDM', group: 'fighters', needs: 'api', keywords: 'tdm team data match rank war raid defense fort', views: ['tdmrank', 'warrwd', 'fortbonus'] },
@@ -121,10 +120,10 @@ const TABS = [
   { id: 'whistles', label: 'Whistles', group: 'run', needs: 'api', keywords: 'whistle spawn', views: ['whistles', 'whistlegen'] },
   { id: 'text', label: 'Text', group: 'text', needs: 'loc', keywords: 'locdat text translation strings words', render: () => renderText() },
   { id: 'subs', label: 'Subtitles', group: 'text', needs: 'loc', keywords: 'subtitle sbt voice timing', render: () => renderSubs() },
-  { id: 'tables', label: 'All tables', group: 'tools', needs: 'api', keywords: 'table grid raw every', render: () => renderTables() },
-  { id: 'find', label: 'Find', group: 'tools', keywords: 'find search where used id', render: () => renderFind() },
-  { id: 'compare', label: 'Compare', group: 'tools', keywords: 'compare diff version other file copy', render: () => renderCompare() },
-  { id: 'raw', label: 'Raw data', group: 'tools', keywords: 'raw json path', render: () => renderRaw() },
+  { id: 'tables', wide: true, label: 'All tables', group: 'tools', needs: 'api', keywords: 'table grid raw every', render: () => renderTables() },
+  { id: 'find', wide: true, label: 'Find', group: 'tools', keywords: 'find search where used id', render: () => renderFind() },
+  { id: 'compare', wide: true, label: 'Compare', group: 'tools', keywords: 'compare diff version other file copy', render: () => renderCompare() },
+  { id: 'raw', wide: true, label: 'Raw data', group: 'tools', keywords: 'raw json path', render: () => renderRaw() },
 ];
 
 // Column hints by name, for the All tables tab. All guesses.

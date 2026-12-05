@@ -1,4 +1,4 @@
-# LET IT DIE apiparams & locdat Editor
+# LET IT DIE Resurrected Server
 
 One self-contained page (`index.html`): open it in a browser, load `apiparams.json` and/or `locdat.json`
 (buttons or drag and drop), edit, and download. Nothing is uploaded anywhere.
@@ -12,9 +12,9 @@ keyboard shortcuts and guides.
 
 | Section | Tabs |
 |---|---|
-| 1 Game Rules | Constants, Banks & Base, Events & Dates, Waiting Room, Radio, File header |
+| 1 Account | Account (server details, TDM ranks, team price, Kill Coins Safe and SPLithium Tank, Bloodnium, weapon mastery, Restroom), Constants, Base upgrades, Events & Dates, Waiting Room, Radio |
 | 2 Items | Items, Shop, Weapons & Armor, Research, Decals, Mushrooms & Stews, Mystery Bags |
-| 3 Fighters | Fighters, Mastery, Quests, Jackals, TDM |
+| 3 Fighters | Fighters, Quests, Jackals, TDM |
 | 4 Run & Floors | Floors, Enemies, Whistles |
 | 5 Text | Text, Subtitles (locdat) |
 | 6 Tools | All tables, Find, Compare, Raw data |

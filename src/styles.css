@@ -1,7 +1,7 @@
 @@INCLUDE(styles.base.css)@@
   /* ===== apiparams / locdat editor ===== */
   body { min-height: 100vh; }
-  main { max-width: 1400px; }
+  main.wide { max-width: 1400px; }
   .tabpanel .block { border-top: none; }
   select { background: var(--bg); color: var(--text); border: 1px solid var(--panel-border); padding: 6px 8px; font-family: var(--mono); font-size: 12px; }
   input[type=text].inp, input[type=search].inp { background: var(--bg); color: var(--text); border: 1px solid var(--panel-border); padding: 7px 9px; font-family: var(--mono); font-size: 12.5px; }
@@ -104,3 +104,18 @@
   .chgVal { font-size: 12px; word-break: break-word; }
   .chgVal del { color: var(--text-faint); }
   @media (max-width: 800px) { .split { grid-template-columns: 1fr; } .sideList { max-height: 220px; } .txtRow { grid-template-columns: 1fr 30px; } .txtRow .tid { grid-column: 1 / -1; } }
+
+  /* ---- Account tab (save-editor layout) ---- */
+  .accSum { font-size: 12.5px; color: var(--text-dim); border-left: 3px solid var(--accent); background: var(--bg); padding: 9px 12px; margin-bottom: 12px; }
+  .accSum b { color: var(--text); }
+  .accWas { color: var(--warn); }
+  .bankTable { display: flex; flex-direction: column; gap: 10px; }
+  .accBank { grid-template-columns: 120px repeat(4, minmax(0, 1fr)) auto; }
+  .accBank .bankLabel { margin-top: 28px; }
+  .accBank > div:last-child { margin-top: 0; height: auto; display: block; }
+  .accBank .bankBtns { margin-top: 28px; height: 34px; display: flex; gap: 6px; align-items: center; white-space: nowrap; }
+  .accBank .field input.cell, .acctRow .field input.cell { width: 100%; box-sizing: border-box; height: 34px; }
+  .accMst .listRow input.cell, .accRanks .listRow input.cell { width: 96px; height: 30px; box-sizing: border-box; text-align: right; }
+  .accMst .accRw { width: 150px; text-align: right; color: var(--text-dim); font-size: 11.5px; }
+  .accMst select { height: 30px; }
+  @media (max-width: 900px) { .accBank { grid-template-columns: 1fr 1fr; } .accBank .bankLabel, .accBank .bankBtns { margin-top: 0; } }

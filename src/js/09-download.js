@@ -47,7 +47,7 @@ function reviewAndDownload(kinds) {
 // ==== File report: plain text to paste when asking for help ====
 const EDITOR_BUILD = '2026-12-05';
 function reportText() {
-  const L = [`LET IT DIE apiparams & locdat Editor (build ${EDITOR_BUILD})`, ''];
+  const L = [`LET IT DIE Resurrected Server (build ${EDITOR_BUILD})`, ''];
   for (const k of ['api', 'loc']) {
     const f = FILES[k]; if (!f) { L.push(`${KIND_LABEL[k]}: not loaded`); continue; }
     const d = f.data;

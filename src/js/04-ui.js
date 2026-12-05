@@ -22,7 +22,7 @@ function applyTheme(t) {
 }
 
 // ---- tabs ----
-let activeTab = lsGet('lidApi.tab') || 'consts';
+let activeTab = lsGet('lidApi.tab') || 'account';
 const LAST_TAB = {};
 function tabShown(t) { return !t.needs || !!FILES[t.needs]; }
 function visibleTabs() { return TAB_GROUPS.flatMap(g => TABS.filter(t => t.group === g.id && tabShown(t))); }
@@ -31,7 +31,7 @@ function tabDirty(t) {
   if (t.id === 'consts') return ['const_ints', 'const_floats', 'const_strs'].some(x => changeCount('api', [x]));
   if (t.id === 'text') return changeCount('loc', ['loc']) > 0;
   if (t.id === 'subs') return changeCount('loc', ['sbt']) > 0;
-  if (t.id === 'header') return [...CHANGES.values()].some(c => c.path.length && FILES[c.kind] && !Array.isArray(FILES[c.kind].data[c.path[0]]) && !(c.kind === 'loc' && (c.path[0] === 'loc' || c.path[0] === 'sbt')));
+  if (t.dirty) return t.dirty();
   return false;
 }
 function groupDirty(g) { return TABS.some(t => t.group === g && tabShown(t) && tabDirty(t)); }
@@ -57,6 +57,7 @@ function renderAll() {
 function renderTab() {
   const t = TABS.find(x => x.id === activeTab);
   const p = $('#tabpanel'); if (!p || !t) return;
+  document.querySelector('main').classList.toggle('wide', !!(t.views || t.wide));
   if (t.views) p.innerHTML = renderViewsTab(t);
   else p.innerHTML = t.render() || '';
   if (t.views) wireViewsTab(t);
@@ -215,6 +216,8 @@ function parseCell(input, orig) {
     const n = Number(s);
     if (Number.isInteger(orig) && !Number.isInteger(n) && !input.dataset.f) return { ok: false, err: 'Must be a whole number' };
     if (Number.isInteger(n) && Math.abs(n) > 2147483647) return { ok: false, err: 'Too big (the game keeps 32-bit numbers)' };
+    if (input.dataset.min != null && n < Number(input.dataset.min)) return { ok: false, err: 'Allowed: ' + fmtNum(input.dataset.min) + ' or more' };
+    if (input.dataset.max != null && n > Number(input.dataset.max)) return { ok: false, err: 'Allowed: up to ' + fmtNum(input.dataset.max) };
     return { ok: true, val: n };
   }
   if (typeof orig === 'boolean') return s === 'true' || s === 'false' ? { ok: true, val: s === 'true' } : { ok: false, err: 'Must be true or false' };
@@ -307,7 +310,7 @@ const TOUR_STEPS = [
   { sel: '#chip-api', title: 'Load apiparams.json', text: 'Start here: the game\'s numbers (prices, stats, costs, rules).' },
   { sel: '#chip-loc', title: 'Load locdat.json', text: 'Then the game\'s text. With both loaded, every id shows its English name.' },
   { sel: '#btn-guides', title: 'Guides', text: 'How to edit the files safely, and what each table holds.' },
-  { sel: '.stickyNav', title: 'The tabs', text: 'Six sections hold the tabs: Game Rules, Items, Fighters, Run & Floors, Text and Tools. A dot means you changed something there.', fallback: 'They appear once a file is loaded.' },
+  { sel: '.stickyNav', title: 'The tabs', text: 'Six sections hold the tabs: Account, Items, Fighters, Run & Floors, Text and Tools. A dot means you changed something there.', fallback: 'They appear once a file is loaded.' },
   { sel: '#qs', title: 'Search', text: "Press Ctrl+K and type a name, id or constant, like 'bloodnium' or 'ABDUCT', to go straight to it." },
   { sel: '#statusbar', title: 'Status bar', text: 'Counts your unsaved changes and shows the File check. Changes lists every edit with an Undo.', fallback: 'It appears once a file is loaded.' },
   { sel: '#btn-download', title: 'Download safely', text: 'Download shows a review of every change first, and can give you a copy of the originals. Files keep their name and formatting.' },

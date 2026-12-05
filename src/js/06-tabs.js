@@ -10,7 +10,7 @@ const CONST_STATE = { q: '', type: 'all', onlyChanged: false };
 const CONST_TABLES = { const_ints: 'whole number', const_floats: 'decimal', const_strs: 'text' };
 function renderConsts() {
   const d = FILES.api.data, n = Object.keys(CONST_TABLES).reduce((a, t) => a + (d[t] || []).length, 0);
-  return blockOpen('rules', 'Constants', fmtNum(n) + ' constants') + `<div class="toolbar"><input type="search" class="inp grow" id="cq" placeholder="Filter by name or value (e.g. ABDUCT, DURABILITY, VERSION)" value="${esc(CONST_STATE.q)}">
+  return blockOpen('account', 'Constants', fmtNum(n) + ' constants') + `<div class="toolbar"><input type="search" class="inp grow" id="cq" placeholder="Filter by name or value (e.g. ABDUCT, DURABILITY, VERSION)" value="${esc(CONST_STATE.q)}">
     <select id="ct"><option value="all">All types</option>${Object.entries(CONST_TABLES).map(([t, l]) => `<option value="${t}" ${CONST_STATE.type === t ? 'selected' : ''}>${l}s (${t})</option>`).join('')}</select>
     <label class="muted" style="font-size:12px;"><input type="checkbox" id="cc" ${CONST_STATE.onlyChanged ? 'checked' : ''}> Changed only</label><span class="count" id="ccount"></span></div>
     <div class="gridWrap" id="cgrid"></div><div class="capNote">The names are the game's own; what each one controls is mostly unknown. Change one, test it in the game, and note what it did.</div>` + blockClose;
@@ -45,7 +45,7 @@ TAB_AFTER.consts = () => {
 
 // ================= File header =================
 function renderHeader() {
-  let h = blockOpen('rules', 'File header');
+  let h = blockOpen('account', 'File header');
   for (const k of ['api', 'loc']) {
     const f = FILES[k];
     h += `<div class="eyebrow" style="margin:4px 0 8px;">${KIND_LABEL[k]}</div>`;
@@ -175,6 +175,7 @@ TAB_AFTER.find = () => {
 };
 // jumpTo(): show the place a path points at.
 function jumpTo(kind, p) {
+  if (kind === 'api' && FILES.api && accountJump(p)) return;
   if (kind === 'api' && FILES.api && Array.isArray(FILES.api.data[p[0]]) && typeof p[1] === 'number') {
     const t = p[0];
     if (CONST_TABLES[t]) { CONST_STATE.q = FILES.api.data[t][p[1]].id; CONST_STATE.type = 'all'; CONST_STATE.onlyChanged = false; return showTab('consts'); }
