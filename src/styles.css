@@ -134,3 +134,8 @@
   .decalSeg button.on .faint { color: #fff; }
   @media (max-width: 900px) { .itList .itId { display: none; } .itList .listRow { flex-wrap: wrap; } }
   .itList .itPrice .gicon { margin-right: 2px; }
+
+  /* ---- Shop tab ---- */
+  .shList .itRar { color: var(--text-faint); min-width: 54px; }
+  .shList select.shCur { height: 30px; width: 130px; }
+  .decalBar > .id, .toolbar > .id { font-size: 11.5px; color: var(--text-dim); }

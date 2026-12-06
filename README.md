@@ -13,7 +13,7 @@ keyboard shortcuts and guides.
 | Section | Tabs |
 |---|---|
 | 1 Account | Account (server details, TDM ranks, team price, Kill Coins Safe and SPLithium Tank, Bloodnium, weapon mastery, Restroom), Constants, Base upgrades, Events & Dates, Waiting Room, Radio |
-| 2 Items | Items (one row per item with its prices, type and slot tabs, rarity chips, bulk price changes), Shop, Weapons & Armor, Research, Decals, Mushrooms & Stews, Mystery Bags |
+| 2 Items | Items (one row per item with its prices, type and slot tabs, rarity chips, bulk price changes), Shop (lineups by family, one row per offer with currency, price and sale price, sales and currency switches, services & extras), Weapons & Armor, Research, Decals, Mushrooms & Stews, Mystery Bags |
 | 3 Fighters | Fighters, Quests, Jackals, TDM |
 | 4 Run & Floors | Floors, Enemies, Whistles |
 | 5 Text | Text, Subtitles (locdat) |

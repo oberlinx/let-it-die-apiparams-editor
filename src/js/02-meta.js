@@ -105,7 +105,7 @@ const TABS = [
   { id: 'hub', label: 'Waiting Room', group: 'account', needs: 'api', keywords: 'hub customise waiting room hair', views: ['hub', 'hair'] },
   { id: 'radio', label: 'Radio', group: 'account', needs: 'api', keywords: 'radio music song channel', views: ['radio_music', 'radio_channel'] },
   { id: 'items', label: 'Items', group: 'items', needs: 'api', keywords: 'materials blueprint price buy sell death metal recycle bloodnium not for sale', render: () => renderItems(), dirty: () => itemsDirty() },
-  { id: 'shop', label: 'Shop', group: 'items', needs: 'api', keywords: 'shop lineup stock price death metal bloodnium sale', views: ['shop', 'prdprcs'] },
+  { id: 'shop', label: 'Shop', group: 'items', needs: 'api', keywords: 'shop lineup stock price death metal bloodnium recycle sale discount products services continue expand', render: () => renderShop(), dirty: () => shopDirty() },
   { id: 'parts', label: 'Weapons & Armor', group: 'items', needs: 'api', keywords: 'weapon armour armor part durability attack defence', views: ['pts', 'ptarmtps', 'ptarms', 'partsrankp'] },
   { id: 'research', label: 'Research', group: 'items', needs: 'api', keywords: 'r&d research craft level up materials waiting', views: ['research'] },
   { id: 'decals', label: 'Decals', group: 'items', needs: 'api', keywords: 'skill decal gacha', views: ['decals', 'skltps', 'sklmvs', 'skill_group'] },
