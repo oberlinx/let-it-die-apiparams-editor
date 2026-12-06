@@ -12,10 +12,10 @@ keyboard shortcuts and guides.
 
 | Section | Tabs |
 |---|---|
-| 1 Account | Account (server details, TDM ranks, team price, Kill Coins Safe and SPLithium Tank, Bloodnium, weapon mastery, Restroom), Constants, Base upgrades, Events & Dates, Waiting Room, Radio |
-| 2 Items | Items (one row per item with its prices, type and slot tabs, rarity chips, bulk price changes), Shop (lineups by family, one row per offer with currency, price and sale price, sales and currency switches, services & extras), Weapons & Armor, Research, Decals, Mushrooms & Stews, Mystery Bags |
-| 3 Fighters | Fighters, Quests, Jackals, TDM |
-| 4 Run & Floors | Floors, Enemies, Whistles |
+| 1 Account | Account (server details, TDM ranks, team price, Kill Coins Safe and SPLithium Tank, Bloodnium, weapon mastery, Restroom), Constants (ints, floats and strings in one list), Base upgrades (Freezer and Waiting Room upgrades), Events & Dates (schedule with live/upcoming/ended status), Waiting Room (hub customising, hair), Radio (channels and songs) |
+| 2 Items | Items (one row per item with its prices, type and slot tabs, rarity chips, bulk price changes), Shop (lineups by family, one row per offer with currency, price and sale price, sales and currency switches, services & extras), Weapons & Armor (stats, sell prices, drop flags, rank prices), Research (blueprint research with material chips), Decals (skills, skill groups, gacha), Mushrooms & Stews (mushrooms, effects, beasts with stats per level), Mystery Bags |
+| 3 Fighters | Fighters (each class, grade and limit break: profile, stats per level, limit-break items, EXP), Quests, Jackals (with stats per level), TDM (ranks, war rewards, fort break bonus) |
+| 4 Run & Floors | Floors (areas by region, recovery prices, Hater boosts, elevators, gates), Enemies (mid-bosses, stage bosses, Haters, zako, Four Forcemen, ability tables; stats per level with "for every level" changes), Whistles |
 | 5 Text | Text, Subtitles (locdat) |
 | 6 Tools | All tables, Find, Compare, Raw data |
 

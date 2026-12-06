@@ -139,3 +139,14 @@
   .shList .itRar { color: var(--text-faint); min-width: 54px; }
   .shList select.shCur { height: 30px; width: 130px; }
   .decalBar > .id, .toolbar > .id { font-size: 11.5px; color: var(--text-dim); }
+
+/* list kit + level tables */
+.mats { display: flex; flex-wrap: wrap; gap: 4px; }
+.matChip { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; padding: 1px 6px; border: 1px solid var(--border, #333); border-radius: 10px; color: var(--text-dim, #bbb); }
+.lvWrap { overflow-x: auto; max-width: 100%; }
+.lvTable { border-collapse: collapse; font-size: 12px; }
+.lvTable th, .lvTable td { padding: 2px 4px; white-space: nowrap; }
+.lvTable input.cell { width: 80px; text-align: right; }
+.lvL { color: var(--text-faint); text-align: right; }
+.itPrice[style*="--w"] input.cell { width: var(--w); }
+.itPrice input.cell:not(.num) { text-align: left; }

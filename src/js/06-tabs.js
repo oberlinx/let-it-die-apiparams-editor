@@ -62,7 +62,7 @@ let TABLES_PICK = lsGet('lidApi.table') || 'items';
 function renderTables() {
   const d = FILES.api.data, names = Object.keys(d).filter(t => Array.isArray(d[t]));
   if (!names.includes(TABLES_PICK)) TABLES_PICK = names[0];
-  const home = t => { const v = Object.values(V).find(x => x.table === t); const tab = v && TABS.find(x => x.views && x.views.includes(Object.keys(V).find(k => V[k] === v))); return tab ? tab.label : 'Other'; };
+  const home = t => { if (typeof KIT_HOME !== 'undefined' && KIT_HOME[t] && KIT_HOME[t].tab) { const tb = TABS.find(x => x.id === KIT_HOME[t].tab); if (tb) return tb.label; } const v = Object.values(V).find(x => x.table === t); const tab = v && TABS.find(x => x.views && x.views.includes(Object.keys(V).find(k => V[k] === v))); return tab ? tab.label : 'Other'; };
   const groups = {}; for (const t of names) (groups[home(t)] = groups[home(t)] || []).push(t);
   const opts = Object.entries(groups).map(([g, ts]) => `<optgroup label="${esc(g)}">${ts.map(t => `<option value="${esc(t)}" ${t === TABLES_PICK ? 'selected' : ''}>${esc(t)} (${d[t].length})${changeCount('api', [t]) ? ' •' : ''}</option>`).join('')}</optgroup>`).join('');
   return blockOpen('tools', 'All tables', names.length + ' tables') + `<div class="toolbar"><select id="tsel">${opts}</select><span class="capNote" style="margin:0;">Every column of any apiparams table, with the game's own column names.</span></div>` + viewHtml('table:' + TABLES_PICK) + blockClose;
@@ -175,7 +175,7 @@ TAB_AFTER.find = () => {
 };
 // jumpTo(): show the place a path points at.
 function jumpTo(kind, p) {
-  if (kind === 'api' && FILES.api && (accountJump(p) || itemsJump(p) || shopJump(p))) return;
+  if (kind === 'api' && FILES.api && (accountJump(p) || itemsJump(p) || shopJump(p) || kitJump(p))) return;
   if (kind === 'api' && FILES.api && Array.isArray(FILES.api.data[p[0]]) && typeof p[1] === 'number') {
     const t = p[0];
     if (CONST_TABLES[t]) { CONST_STATE.q = FILES.api.data[t][p[1]].id; CONST_STATE.type = 'all'; CONST_STATE.onlyChanged = false; return showTab('consts'); }
